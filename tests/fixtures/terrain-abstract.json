@@ -1,0 +1,22 @@
+{
+  "flat": {
+    "hash": "6b40fa7289f7eb56144373516eeafe94e8af770b877e8dd83b7f0aabd7badd1e",
+    "meshes": 3,
+    "vertices": 45069
+  },
+  "mixed": {
+    "hash": "c0c2a1d0b3122c24b0060a7b8c0d98afa386035c7d8f7cfd551a137a08b11a58",
+    "meshes": 20,
+    "vertices": 100942
+  },
+  "structures": {
+    "hash": "c7e102a5629027c81ef0ad59a2b622328d6ee005be99b5fea8d3cf6a3222d3fc",
+    "meshes": 21,
+    "vertices": 102666
+  },
+  "large": {
+    "hash": "ba3b9cf4070e4fffe76f3d79d04209f9f1a40ccd7eb5e2bbac25973b8384b6be",
+    "meshes": 24,
+    "vertices": 267343
+  }
+}

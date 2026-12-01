@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+*.tsbuildinfo
+.DS_Store
+output/playwright/
+output/performance/
+.whistle-data/
+output/pd4web-engine/

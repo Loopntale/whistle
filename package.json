@@ -1,0 +1,49 @@
+{
+  "name": "whistle",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "start": "node --experimental-strip-types scripts/serve.ts",
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node --experimental-strip-types --test tests/engine.test.ts tests/environment.test.ts tests/effect-rules.test.ts tests/symbols.test.ts tests/derivation.test.ts tests/game-audio.test.ts tests/meteors.test.ts tests/placed-sounds.test.ts tests/uwb-position.test.ts tests/uwb-bridge.test.ts tests/portals.test.ts tests/floating-world.test.ts tests/meeting.test.ts tests/meeting-wire.test.ts tests/meeting-regressions.test.ts tests/soundscape.test.ts tests/terrain-sources.test.ts tests/game-soundscape.test.ts tests/workshop.test.ts",
+    "test:meeting": "node --experimental-strip-types --test tests/meeting.test.ts tests/meeting-wire.test.ts tests/meeting-regressions.test.ts && playwright test tests/browser/meeting.spec.ts",
+    "test:portals": "node --experimental-strip-types --test tests/portals.test.ts && playwright test tests/browser/connections.spec.ts",
+    "test:browser": "playwright test",
+    "test:storage": "playwright test tests/browser/storage.spec.ts",
+    "benchmark:editor": "node tests/performance/editor.mjs",
+    "dev:audio": "npm run dev",
+    "test:audio": "playwright test tests/browser/audio-events.spec.ts tests/browser/patch-live.spec.ts tests/browser/meteors.spec.ts tests/browser/soundscape-lab.spec.ts tests/browser/pd-to-js.spec.ts",
+    "test:uwb": "node --experimental-strip-types --test tests/uwb-position.test.ts tests/uwb-bridge.test.ts && playwright test tests/browser/uwb.spec.ts tests/browser/uwb-live.spec.ts tests/browser/uwb-device.spec.ts",
+    "uwb:bridge": "node --experimental-strip-types scripts/uwb-bridge.ts",
+    "uwb:demo": "npm run uwb:bridge -- --simulate",
+    "audio:engine": "node scripts/build-audio-engine.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "3.1178.0",
+    "@breezystack/lamejs": "1.2.7",
+    "libpd-wasm": "0.1.6",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "three": "0.180.0",
+    "ws": "^8.23.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/three": "0.180.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "6.0.2",
+    "serialport": "^13.0.0",
+    "typescript": "5.9.3",
+    "vite": "8.0.13"
+  }
+}
